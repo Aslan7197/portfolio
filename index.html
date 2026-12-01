@@ -38,8 +38,8 @@
         <p class="hero-role" data-i18n="hero_role">리서치·AI 엔지니어 · LLM 코드 에이전트 · 평가</p>
         <p class="hero-desc" data-i18n="hero_desc">
           실제 저장소의 버그를 찾아 수정하는 LLM 에이전트를 만들고, 정확도와 비용으로 평가합니다.
-          SWE-bench Lite에서 이슈당 $0.05(Agentless 대비 37.5% 절감)로 파일 식별 정확도 74.6%를 달성했고,
-          로컬 오픈웨이트 LLM으로 버그 733개에 대해 구성 27종을 비교 평가했습니다.
+          버그마다 스캐폴드·모델·예산을 고르는 라우터(ACM SAC 2027 게재 승인)는 가장 강한 고정 구성과 같은 수정 수를
+          17.93% 적은 연산으로 달성하며, 결함 위치 추정 도구는 이슈당 $0.05로 파일 식별 정확도 74.6%를 기록했습니다.
         </p>
         <div class="hero-buttons">
           <a href="files/Aslan_CV(2026.10-revised).pdf" download class="btn btn-primary" data-i18n="button_download">이력서 다운로드</a>
@@ -114,7 +114,7 @@
         </div>
         <div class="skill-group">
           <span class="skill-label" data-i18n="skill_label_techniques">기법</span>
-          <p>LLM Evaluation · Multi-Agent Systems · RAG · Fine-tuning · Prompt Engineering · Embedding Retrieval · AST Analysis</p>
+          <p>LLM Evaluation · LLM Routing · Multi-Agent Systems · RAG · Fine-tuning · Prompt Engineering · Embedding Retrieval · AST Analysis</p>
         </div>
         <div class="skill-group">
           <span class="skill-label" data-i18n="skill_label_tools">도구</span>
@@ -160,8 +160,8 @@
             <li data-i18n="research_bullet_1">GPT-4o와 vLLM으로 로컬 서빙한 오픈웨이트 모델에 검색 증강 생성(RAG)과 정적 코드 분석을 결합한 소프트웨어 디버깅·자동 수정 도구를 개발했습니다.</li>
             <li data-i18n="research_bullet_2">Defects4J와 SWE-bench Lite에서 Java 버그 365개, Python 버그 87개를 정확히 수정했습니다.</li>
             <li data-i18n="research_bullet_3">SWE-bench Lite의 실제 GitHub 이슈 300개에서 이슈당 $0.05(Agentless 대비 37.5% 절감)로 파일 식별 정확도 74.6%, 코드 요소 식별 정확도 52.3%를 달성했습니다.</li>
-            <li data-i18n="research_bullet_5">버그마다 수정 워크플로·모델·계산 예산을 선택하는 예측 기반 라우팅을 개발했습니다. 로컬 서빙한 Gemma 4 12B, Devstral Small 2 24B, Qwen3.8-27B로 15개 저장소의 버그 733개에 대해 구성 27종을 평가했습니다.</li>
-            <li data-i18n="research_bullet_4">IEEE Access, JIPS, KIISE 저널 및 국내 소프트웨어공학·컴퓨터 분야 학술대회에 제1저자 및 공저자로 논문을 발표했습니다.</li>
+            <li data-i18n="research_bullet_5">수정 전에 버그마다 스캐폴드·모델·예산을 선택하는 예측 기반 라우터를 개발했습니다(ACM SAC 2027 게재 승인). SWE-bench Verified·Pro 버그 733개와 구성 27종에서 가장 강한 고정 구성의 수정 263개를 17.93% 적은 비용으로 유지하거나, 10.32% 적은 비용으로 270개를 수정했습니다.</li>
+            <li data-i18n="research_bullet_4">ACM SAC 2027, IEEE Access, JIPS, KIISE 저널 및 국내 소프트웨어공학·컴퓨터 분야 학술대회에 제1저자 및 공저자로 논문을 발표했습니다.</li>
           </ul>
         </section>
 
@@ -224,11 +224,82 @@
         <section id="projects">
           <h2 data-i18n="projects_heading">프로젝트</h2>
 
-          <!-- Project 1 -->
+          <!-- Project: Predictive configuration routing (ACM SAC 2027) -->
           <div class="project-card">
             <div class="proj-top">
               <div class="proj-title-block">
-                <h3><span class="proj-num">01</span> Dynamic Context 기반 에이전트 APR</h3>
+                <h3><span class="proj-num">01</span> 비용 효율적 APR을 위한 예측 기반 구성 라우팅</h3>
+                <div class="proj-meta">
+                  <span class="proj-year">2026</span>
+                  <span class="proj-chip">Accepted at ACM SAC 2027</span>
+                </div>
+              </div>
+              <div class="proj-actions">
+                <a href="https://github.com/soft7197/cr4apr" target="_blank">GitHub</a>
+              </div>
+            </div>
+
+            <div class="proj-stack">
+              <span>Python</span><span>PyTorch</span><span>scikit-learn</span><span>vLLM</span><span>Qwen3-Embedding</span><span>SWE-Bench</span><span>Docker</span>
+            </div>
+
+            <div class="proj-metrics">
+              <div class="proj-metric">
+                <strong>17.93%</strong>
+                <span data-i18n="proj4_metric_1">동일 수정 수에서 비용 절감</span>
+              </div>
+              <div class="proj-metric">
+                <strong>270</strong>
+                <span data-i18n="proj4_metric_2">확인된 수정 (기준 263)</span>
+              </div>
+              <div class="proj-metric">
+                <strong>27</strong>
+                <span data-i18n="proj4_metric_3">구성 (스캐폴드×모델×예산)</span>
+              </div>
+              <div class="proj-metric">
+                <strong>733</strong>
+                <span data-i18n="proj4_metric_4">SWE-Bench Verified·Pro 버그</span>
+              </div>
+            </div>
+
+            <dl class="proj-specs">
+              <dt>Problem</dt>
+              <dd data-i18n="proj4_problem">수정 전에 버그마다 스캐폴드·모델·예산을 선택하거나, 성공 가능성이 낮으면 시도를 거절합니다.</dd>
+
+              <dt>Predictors</dt>
+              <dd data-i18n="proj4_predictors">성공: 단조 예산 효과를 갖는 다차원 문항반응이론(MIRT) + 추가 예산 효과를 학습하는 MLP · 비용: 무작위 결정 트리 64개 · 입력: 정적 13 + 검색 3 + 의미(Qwen3-Embedding + SVD) 64 = 80개 특징</dd>
+
+              <dt>Configurations</dt>
+              <dd data-i18n="proj4_configurations">Agentless · AutoCodeRover · SWE-agent × Gemma 4 12B · Devstral Small 2 24B · Qwen3.8-27B × 예산 3단계; RTX PRO 6000 Blackwell에서 vLLM(NVFP4/FP8)으로 로컬 서빙</dd>
+
+              <dt>Evaluation</dt>
+              <dd data-i18n="proj4_evaluation">Python 저장소 15개, 버그 733개(Verified 474 + Pro 259)에 대한 저장소 단위 교차 검증(LORO); SWE-bench Docker 하네스로 패치 검증; 임베딩 포함 PFLOPs로 비용 측정</dd>
+
+              <dt>Findings</dt>
+              <dd data-i18n="proj4_findings">RouteLLM·Triage·FrugalGPT·IRT-Router 적용 기법보다 우수; 신뢰도 기반 거절로 비용 14.09% 추가 절감; 특징 셔플 검정 p = 0.005</dd>
+            </dl>
+
+            <table class="cmp-table">
+              <thead>
+                <tr><th>Method</th><th>Repairs</th><th>PFLOPs/bug</th><th>Cost saved</th></tr>
+              </thead>
+              <tbody>
+                <tr class="ours"><td><strong>Router, Policy A (ours)</strong></td><td><strong>263</strong></td><td><strong>4.728</strong></td><td><strong>17.93%</strong></td></tr>
+                <tr class="ours"><td><strong>Router, Policy B (ours)</strong></td><td><strong>270</strong></td><td><strong>5.166</strong></td><td><strong>10.32%</strong></td></tr>
+                <tr><td>Fixed reference (AutoCodeRover + Qwen3.8-27B)</td><td>263</td><td>5.761</td><td>—</td></tr>
+                <tr><td>RouteLLM (adapted)</td><td>263</td><td>5.752</td><td>0.16%</td></tr>
+                <tr><td>Triage (adapted)</td><td>260</td><td>5.760</td><td>0.01%</td></tr>
+                <tr><td>FrugalGPT (adapted)</td><td>239</td><td>5.500</td><td>4.52%</td></tr>
+                <tr><td>IRT-Router (adapted)</td><td>215</td><td>2.809</td><td>51.24%</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <!-- Project 2 -->
+          <div class="project-card">
+            <div class="proj-top">
+              <div class="proj-title-block">
+                <h3><span class="proj-num">02</span> Dynamic Context 기반 에이전트 APR</h3>
                 <div class="proj-meta">
                   <span class="proj-year">2024 – 2026</span>
                   <span class="proj-chip">Published in IEEE Access 2026</span>
@@ -281,11 +352,11 @@
             </dl>
           </div>
 
-          <!-- Project 2 -->
+          <!-- Project 3 -->
           <div class="project-card">
             <div class="proj-top">
               <div class="proj-title-block">
-                <h3><span class="proj-num">02</span> MCRepair++: 다중 청크 프로그램 수정</h3>
+                <h3><span class="proj-num">03</span> MCRepair++: 다중 청크 프로그램 수정</h3>
                 <div class="proj-meta">
                   <span class="proj-year">2022 – 2024</span>
                   <span class="proj-chip">Published in IEEE Access 2025</span>
@@ -338,11 +409,11 @@
             </dl>
           </div>
 
-          <!-- Project 3 -->
+          <!-- Project 4 -->
           <div class="project-card">
             <div class="proj-top">
               <div class="proj-title-block">
-                <h3><span class="proj-num">03</span> 분류 기반 결함 위치 추적</h3>
+                <h3><span class="proj-num">04</span> 분류 기반 결함 위치 추적</h3>
                 <div class="proj-meta">
                   <span class="proj-year">2025 – 2026</span>
                   <span class="proj-chip">Presented in KCSE 2026</span>
@@ -412,11 +483,27 @@
         <section id="publications">
           <h2 data-i18n="publications_heading">출판</h2>
           <p class="pub-note">
-            <span data-i18n="publications_note">주저자 및 공저자로 발표한 연구. 2026년 10월 업데이트.</span>
+            <span data-i18n="publications_note">주저자 및 공저자로 발표한 연구. 2026년 12월 업데이트.</span>
             <a href="https://selab.uos.ac.kr/lab-achievements" target="_blank" data-i18n="publications_lab_link">연구실 전체 목록 →</a>
           </p>
 
           <div class="pub-list">
+            <div class="pub-item">
+              <div class="pub-left">
+                <span class="pub-badge ic">IC</span>
+                <span class="pub-year">2027</span>
+              </div>
+              <div class="pub-right">
+                <p class="pub-title" data-i18n="pub18_title">비용 효율적인 LLM 기반 프로그램 수정을 위한 예측 기반 구성 라우팅</p>
+                <p class="pub-authors">Aslan Safarovich Abdinabiev, Byungjeong Lee</p>
+                <p class="pub-venue" data-i18n="pub18_venue">ACM SAC 2027 — ACM/SIGAPP 응용 컴퓨팅 심포지엄, 광주 (게재 승인)</p>
+                <div class="pub-chips">
+                  <span data-i18n="pub18_chip_1">제1저자</span><span data-i18n="pub18_chip_2">27개 구성 · 733개 버그</span><span data-i18n="pub18_chip_3">동일 수정 수에서 비용 17.93% 절감</span>
+                </div>
+                <a href="https://github.com/soft7197/cr4apr" target="_blank" class="pub-link">GitHub →</a>
+              </div>
+            </div>
+
             <div class="pub-item">
               <div class="pub-left">
                 <span class="pub-badge ij">IJ</span>

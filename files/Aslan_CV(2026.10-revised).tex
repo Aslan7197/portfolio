@@ -21,7 +21,7 @@
 
 % Positive spacing keeps the rule clear of the text that follows it.
 \titleformat{\section}{\large\bfseries\raggedright}{}{0pt}{}[\vspace{2pt}\titlerule]
-\titlespacing*{\section}{0pt}{8pt}{6pt}
+\titlespacing*{\section}{0pt}{6pt}{4pt}
 
 \newcommand{\cvHeader}[3]{%
   {\centering
@@ -55,10 +55,14 @@
 \begin{itemize}
   \item LLM 기반 자동 프로그램 수정 도구를 개발하고 평가하여 Defects4J 및 SWE-bench Lite에서 \textbf{Java 버그 365개, Python 버그 87개를 정확히 수정}.
   \item SWE-bench Lite의 실제 GitHub 이슈 300개에서 \textbf{이슈당 \$0.05 (Agentless 대비 37.5\% 절감)}로 \textbf{파일 식별 정확도 74.6\%, 코드 요소 식별 정확도 52.3\%}를 달성하여 기존 LLM 기반 결함 위치 추정 도구 대비 우수한 성능 확보.
-  \item 수정 워크플로, 모델, 계산 예산을 선택하는 예측 기반 라우팅 개발. 로컬 오픈웨이트 LLM을 활용하여 \textbf{15개 저장소의 버그 733개, 구성 27종을 평가}.
+  \item 버그마다 스캐폴드·모델·예산을 고르는 라우터 개발 (\textbf{ACM SAC 2027}). SWE-bench Verified·Pro 버그 733개에서 최고 고정 구성의 \textbf{수정 263개를 17.93\% 적은 비용으로 유지}, \textbf{10.32\% 적은 비용으로 270개 수정}.
 \end{itemize}
 
 \section{프로젝트}
+\projectHeading{비용 효율적인 LLM 기반 프로그램 수정을 위한 예측 기반 구성 라우팅}{https://github.com/soft7197/cr4apr}
+\begin{itemize}
+  \item MIRT 성공 예측기, 예산 효과 MLP, 트리 기반 비용 예측기를 결합하여 기존 라우팅 기법 4종보다 우수한 성능 확보.
+\end{itemize}
 \projectHeading{동적 컨텍스트를 활용한 에이전트 기반 프로그램 수정}{https://github.com/soft7197/dcsa4apr}
 \begin{itemize}
   \item 코드 문맥 검색, 패치 생성, 과적합 탐지를 담당하는 세 LLM 에이전트를 연계한 수정 시스템 구현.
@@ -73,7 +77,7 @@
 \end{itemize}
 
 \section{논문 실적}
-\textbf{제1저자:} IEEE Access, Journal of Information Processing Systems, 정보과학회 컴퓨팅의 실제 논문지, 정보처리학회 논문지, KCSE·KCC·KSC 학술대회 논문집.\par
+\textbf{제1저자:} ACM SAC 2027 (게재 승인), IEEE Access, Journal of Information Processing Systems, 정보과학회 컴퓨팅의 실제 논문지, 정보처리학회 논문지, KCSE·KCC·KSC 학술대회 논문집.\par
 \textbf{공저자:} IEEE Access, 정보과학회논문지, 정보과학회 컴퓨팅의 실제 논문지, KCC·KSC 학술대회 논문집.\par
 \href{https://scholar.google.com/citations?user=W-YakaQAAAAJ}{\underline{전체 논문 목록: Google Scholar}}
 
@@ -94,7 +98,7 @@
 \cvHeader{English Version}{Aslan Abdinabiev}{Seoul, Korea}
 
 \section{Summary}
-PhD candidate in Software Engineering (graduating 2027) who builds LLM agents that find and fix bugs in real repositories and evaluates them on accuracy and cost. Experienced in multi-agent systems, RAG, static analysis, SWE-bench and Defects4J evaluation, and serving open-weight LLMs with vLLM. Seeking full-time Research Engineer or AI Engineer roles from 2027; available now for internships or part-time work.
+PhD candidate in Software Engineering (graduating 2027) building LLM agents that find and fix bugs in real repositories, evaluated on accuracy and cost. Experienced in multi-agent systems, RAG, static analysis, SWE-bench/Defects4J evaluation, and vLLM serving. Seeking full-time Research/AI Engineer roles from 2027; open to internships or part-time work now.
 
 \section{Education}
 \educationEntry{University of Seoul}{PhD in Software Engineering (in progress)}{2024 -- Present}
@@ -106,11 +110,15 @@ PhD candidate in Software Engineering (graduating 2027) who builds LLM agents th
 \textit{Software Engineering Laboratory, University of Seoul}
 \begin{itemize}
   \item Developed and evaluated LLM-based repair tools that correctly fixed \textbf{365 Java bugs and 87 Python bugs} on the Defects4J and SWE-bench Lite benchmarks.
-  \item Achieved \textbf{74.6\% correct-file identification} and \textbf{52.3\% code-element accuracy} on 300 real GitHub issues (SWE-bench Lite) at \textbf{\$0.05 per issue, 37.5\% cheaper than Agentless}, outperforming existing LLM-based bug-localization tools.
-  \item Developed predictive routing to select a repair workflow, model, and compute budget; evaluated \textbf{27 configurations on 733 bugs} across 15 repositories using locally served open-weight LLMs.
+  \item Achieved \textbf{74.6\% correct-file identification} and \textbf{52.3\% code-element accuracy} on 300 real GitHub issues (SWE-bench Lite) at \textbf{\$0.05 per issue, 37.5\% cheaper than Agentless}, beating prior LLM localizers.
+  \item Developed a router that picks a scaffold, model, and budget per bug (\textbf{ACM SAC 2027}); on 733 SWE-bench Verified/Pro bugs, it \textbf{matched the best fixed configuration's 263 repairs at 17.93\% lower cost} and \textbf{reached 270 at 10.32\% lower cost}.
 \end{itemize}
 
 \section{Projects}
+\projectHeading{Predictive Configuration Routing for Cost-Efficient LLM-Based Program Repair}{https://github.com/soft7197/cr4apr}
+\begin{itemize}
+  \item Paired an IRT success predictor and a budget-aware MLP with a tree cost predictor; beat four adapted routing methods.
+\end{itemize}
 \projectHeading{Agent-Based Program Repair with Dynamic Context}{https://github.com/soft7197/dcsa4apr}
 \begin{itemize}
   \item Coordinated three LLM agents for code-context retrieval, patch generation, and overfitting detection.
@@ -125,7 +133,7 @@ PhD candidate in Software Engineering (graduating 2027) who builds LLM agents th
 \end{itemize}
 
 \section{Publications}
-\textbf{First author:} IEEE Access; Journal of Information Processing Systems; KIISE Transactions on Computing Practices; Transactions of the Korea Information Processing Society; KCSE, KCC, and KSC proceedings.\par
+\textbf{First author:} ACM SAC 2027 (accepted); IEEE Access; Journal of Information Processing Systems; KIISE Transactions on Computing Practices; Transactions of the Korea Information Processing Society; KCSE, KCC, and KSC proceedings.\par
 \textbf{Co-author:} IEEE Access; Journal of KIISE; KIISE Transactions on Computing Practices; KCC and KSC proceedings.\par
 \href{https://scholar.google.com/citations?user=W-YakaQAAAAJ}{\underline{Full publication list: Google Scholar}}
 
