@@ -9,4 +9,4 @@ Publication information updated on 23 October 2026. The portfolio includes all 1
 - [KCC 2026 paper: proceedings record](https://www.dbpia.co.kr/journal/articleDetail?nodeId=NODE12929419)
 - [KCC 2026 Best Paper Award: university announcement republished by Chosun](https://lifenlearning.chosun.com/pan/site/data/html_dir/2026/07/02/2026070202177.html)
 
-The current bilingual CV is `files/Aslan_CV(2026.10-revised).pdf`, with editable LaTeX source alongside it. Earlier CV files are retained as an archive.
+The current bilingual CV is `files/Aslan_CV(2026.11).pdf`, with editable LaTeX source alongside it. Earlier CV files are retained as an archive.
